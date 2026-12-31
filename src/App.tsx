@@ -1,8 +1,10 @@
+ 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowDown,
   ArrowRight,
+  Download,
   Mail,
   Menu,
   X,
@@ -18,6 +20,7 @@ const navigation = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -62,6 +65,58 @@ const projects = [
   },
 ]
 
+const certificates = [
+  {
+    title: 'Mobile Virtual Reality in Artificial Intelligence',
+    organization: 'NPTEL',
+    date: 'October 2026',
+    credentialId: 'NPTEL26CS186S855601702',
+    link: 'https://beta.nptel.ac.in/verify/NOC-6VJF-XDBA-WYX48',
+    image: '/certificates/nptel-mvr-ai.webp',
+  },
+    {
+    title: 'HackMatrX 2026 - National Hackathon',
+    organization: 'IEEE Computer Society, MITS Gwalior',
+    date: '2026',
+    credentialId: '',
+    link: 'https://unstop.com/certificate-preview/c5bdde37-c938-47be-880d-aab37e93b9e4',
+    image: '/certificates/hackmatrix-2026.webp',
+  },
+  
+  {
+    title: 'Web Development',
+    organization: 'IBM SkillsBuild',
+    date: 'November 2026',
+    credentialId: '',
+    link: '',
+    image: '/certificates/ibm-web-development.webp',
+  },
+  {
+    title: 'Front End Developer - Multi Step Loan Application Form',
+    organization: 'ZeTheta',
+    date: 'December 2026',
+    credentialId: '',
+    link: '',
+    image: '/certificates/zetheta-lendswift.webp',
+  },
+  {
+    title: 'Front End Developer - Real Time Stock Screener',
+    organization: 'ZeTheta',
+    date: 'December 2026',
+    credentialId: '',
+    link: '',
+    image: '/certificates/zetheta-stock-screener.webp',
+  },
+  {
+    title: 'AI Tools & Claude Workshop',
+    organization: 'Be10X',
+    date: '',
+    credentialId: '',
+    link: '',
+    image: '',
+  },
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -90,7 +145,7 @@ function App() {
 
           <a
             href="#contact"
-            className="hidden items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 md:flex"
+   className="hidden items-center gap-2 rounded-full !bg-neutral-900 px-5 py-2.5 text-sm font-semibold !text-white transition hover:!bg-blue-600 hover:!text-white md:flex"
           >
             Let's Talk <ArrowRight size={16} />
           </a>
@@ -127,7 +182,10 @@ function App() {
       <main>
 
         {/* Hero Section */}
-        <section id="home" className="section-container relative py-24 md:py-36">
+  <section
+  id="home"
+  className="section-container relative grid gap-12 py-24 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-36"
+>
 
           <div className="pointer-events-none absolute right-0 top-16 -z-0 h-72 w-72 rounded-full bg-blue-100/70 blur-[100px]" />
 
@@ -135,7 +193,7 @@ function App() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="relative z-10 max-w-4xl"
+        className="relative z-10 max-w-none"
           >
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
               <span className="h-2 w-2 rounded-full bg-green-500" />
@@ -178,6 +236,25 @@ function App() {
               >
                 Contact Me <Mail size={17} />
               </a>
+
+              {/* View Resume Button */}
+              <a
+                href="/resume/Anuj-Gupta-Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-7 py-3.5 text-sm font-bold text-neutral-800 transition hover:border-blue-500 hover:text-blue-600"
+              >
+                View Resume <ExternalLink size={17} />
+              </a>
+
+              {/* Download Resume Button */}
+              <a
+                href="/resume/Anuj-Gupta-Resume.pdf"
+                download="Anuj-Gupta-Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-700"
+              >
+                Download Resume <Download size={17} />
+              </a>
             </div>
 
             <div className="mt-12 flex items-center gap-5">
@@ -208,6 +285,21 @@ function App() {
               </span>
             </div>
           </motion.div>
+          <motion.div
+  initial={{ opacity: 0, scale: 0.9 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ duration: 0.8, delay: 0.2 }}
+  className="relative z-10 mx-auto w-full max-w-sm md:max-w-none"
+>
+ <div className="relative mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-full bg-white">
+    <img
+  src="/images/profile-photo.webp"
+  alt="Anuj Gupta - Profile Photo"
+  className="h-full w-full rounded-full object-cover object-center"
+  loading="eager"
+/>
+  </div>
+</motion.div>
 
           <a
             href="#about"
@@ -381,6 +473,86 @@ function App() {
                     View Project <ExternalLink size={16} />
                   </a>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Certificates Section */}
+        <section
+          id="certificates"
+          className="border-y border-neutral-100 bg-neutral-50/70 py-24"
+        >
+          <div className="section-container">
+
+            <div className="mb-12">
+              <p className="section-label">My Achievements</p>
+
+              <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
+                My <span className="gradient-text">Certificates.</span>
+              </h2>
+
+              <p className="mt-4 max-w-xl leading-7 text-neutral-500">
+                Professional certifications and learning achievements.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {certificates.map((certificate, index) => (
+                <motion.div
+                  key={certificate.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08 }}
+                  className="rounded-2xl border border-neutral-200 bg-white p-7"
+                >
+                  {certificate.image && (
+                    <div className="mb-6 overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50">
+                      <img
+                        src={certificate.image}
+                        alt={`${certificate.title} certificate`}
+                        className="h-56 w-full object-contain p-2"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+
+                  <div className="mb-5 flex items-center justify-between">
+                    <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+                      {certificate.organization}
+                    </span>
+
+                    <GraduationCap size={24} className="text-blue-600" />
+                  </div>
+
+                  <h3 className="text-xl font-extrabold leading-7">
+                    {certificate.title}
+                  </h3>
+
+                  {certificate.date && (
+                    <p className="mt-3 text-sm text-neutral-500">
+                      Issued: {certificate.date}
+                    </p>
+                  )}
+
+                  {certificate.credentialId && (
+                    <p className="mt-3 break-all text-xs text-neutral-500">
+                      Credential ID: {certificate.credentialId}
+                    </p>
+                  )}
+
+                  {certificate.link && (
+                    <a
+                      href={certificate.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800"
+                    >
+                      Verify Certificate <ExternalLink size={16} />
+                    </a>
+                  )}
+                </motion.div>
               ))}
             </div>
           </div>

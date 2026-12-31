@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local archive and backup files
+anuj-portfolio-images.zip
+public/images/profile-photo-backup.webp
